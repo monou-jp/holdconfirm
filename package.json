@@ -1,0 +1,22 @@
+{
+  "name": "holdconfirm",
+  "version": "1.0.0",
+  "description": "削除などの取り返しのつかない操作を、うっかり実行させないライブラリ",
+  "main": "holdconfirm.js",
+  "unpkg": "holdconfirm.min.js",
+  "jsdelivr": "holdconfirm.min.js",
+  "files": [
+    "holdconfirm.js",
+    "holdconfirm.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/holdconfirm.git"
+  },
+  "homepage": "https://monou-jp.github.io/holdconfirm/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
