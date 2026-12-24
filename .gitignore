@@ -1,2 +1,31 @@
-.idea/
+# 依存パッケージ
 node_modules/
+
+# エディター・IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ログ・一時ファイル
+*.log
+npm-debug.log*
+*.tmp
+.cache/
+
+# テスト
+test-results/
+playwright-report/
+coverage/
+
+# npm pack の成果物
+*.tgz
+
+# 環境変数
+.env
+.env.*

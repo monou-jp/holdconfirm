@@ -1,0 +1,7 @@
+/* 例の見た目（HoldConfirm には必要ありません） */
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:#1b2a36}
+button,input[type=submit]{font:inherit;padding:.4rem 1rem;border:1px solid #0b5c7a;background:#0b5c7a;color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}
+input[type=text]{font:inherit;padding:.35rem .6rem;border:1px solid #8a95a3;border-radius:.35rem}
+pre{background:#16222c;color:#e8eef3;padding:.8rem 1rem;border-radius:.4rem;overflow:auto}
+#log{background:#f3f6f8;padding:.5rem .8rem;border-radius:.35rem;white-space:pre-line}
+a{color:#0b5c7a}

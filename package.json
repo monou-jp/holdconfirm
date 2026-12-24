@@ -1,22 +1,58 @@
 {
   "name": "holdconfirm",
-  "version": "1.0.0",
-  "description": "削除などの取り返しのつかない操作を、うっかり実行させないライブラリ",
-  "main": "holdconfirm.js",
-  "unpkg": "holdconfirm.min.js",
-  "jsdelivr": "holdconfirm.min.js",
-  "files": [
-    "holdconfirm.js",
-    "holdconfirm.min.js"
+  "version": "1.1.0",
+  "description": "削除などの取り返しのつかない操作を、うっかり実行させないライブラリ（長押し・名前の入力・取り消し時間・確認画面）",
+  "keywords": [
+    "confirm",
+    "confirmation",
+    "dialog",
+    "hold-to-confirm",
+    "long-press",
+    "undo",
+    "delete",
+    "destructive-action",
+    "accessibility",
+    "vanilla-js"
   ],
+  "main": "dist/holdconfirm.js",
+  "types": "dist/holdconfirm.d.ts",
+  "unpkg": "dist/holdconfirm.min.js",
+  "jsdelivr": "dist/holdconfirm.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/holdconfirm.d.ts",
+      "default": "./dist/holdconfirm.js"
+    },
+    "./min": "./dist/holdconfirm.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/"
+  ],
+  "sideEffects": true,
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/unit.test.js test/browser.test.js",
+    "test:unit": "node --test test/unit.test.js",
+    "screenshots": "node scripts/screenshots.mjs",
+    "serve": "node scripts/serve.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/holdconfirm.git"
   },
+  "bugs": {
+    "url": "https://github.com/monou-jp/holdconfirm/issues"
+  },
   "homepage": "https://monou-jp.github.io/holdconfirm/",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "terser": "^5.51.4"
+  }
 }

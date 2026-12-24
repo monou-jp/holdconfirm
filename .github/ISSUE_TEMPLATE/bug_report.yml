@@ -1,0 +1,29 @@
+name: 不具合の報告
+description: 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか
+      description: 期待した動きと、実際の動き
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: 再現する HTML
+      description: できるだけ短い HTML を貼ってください
+      render: html
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと OS
+      placeholder: 例) Chrome 131 / Windows 11、Safari / iOS 18
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HoldConfirm の版
+      placeholder: 例) 1.1.0（HoldConfirm.version で確かめられます）

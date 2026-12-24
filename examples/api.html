@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript から使う | HoldConfirm</title><link rel="stylesheet" href="style.css">
+<script src="../dist/holdconfirm.js" defer></script>
+</head>
+<body>
+<h1>JavaScript から使う</h1>
+<button type="button" id="remove">選んだ 3 件を削除</button>
+<button type="button" id="project">プロジェクトを削除</button>
+<button type="button" id="send">メールを送信</button>
+<p id="log"></p>
+
+<script>
+  var log = function (t) { document.getElementById('log').textContent = t; };
+
+  document.getElementById('remove').addEventListener('click', async function () {
+    if (await HoldConfirm.ask({ message: '選んだ 3 件を削除します。', ok: '削除する' })) log('削除しました');
+    else log('やめました');
+  });
+
+  document.getElementById('project').addEventListener('click', async function () {
+    var ok = await HoldConfirm.ask({ message: 'プロジェクト my-app と、その中のデータをすべて削除します。', word: 'my-app', ok: '削除する' });
+    log(ok ? 'プロジェクトを削除しました' : 'やめました');
+  });
+
+  document.getElementById('send').addEventListener('click', async function () {
+    if (await HoldConfirm.undo({ message: 'メールを送信します。', seconds: 5 })) log('送信しました');
+    else log('送信を取り消しました');
+  });
+</script>
+<p><a href="index.html">例の一覧へ</a></p>
+</body></html>

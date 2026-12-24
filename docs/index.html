@@ -1,67 +1,387 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HoldConfirm | 削除などの取り返しのつかない操作を、うっかり実行させないライブラリ</title><meta name="description" content="「本当に削除しますか？」は、慣れると読まずに押してしまいます。長押し、名前の入力、数秒の取り消し時間から、操作の重さに合った確かめ方を選べます。"><link rel="canonical" href="https://monou-jp.github.io/holdconfirm/">
-<meta property="og:type" content="website"><meta property="og:title" content="HoldConfirm | 削除などの取り返しのつかない操作を、うっかり実行させないライブラリ"><meta property="og:description" content="「本当に削除しますか？」は、慣れると読まずに押してしまいます。長押し、名前の入力、数秒の取り消し時間から、操作の重さに合った確かめ方を選べます。"><meta property="og:url" content="https://monou-jp.github.io/holdconfirm/"><meta property="og:image" content="https://monou-jp.github.io/holdconfirm/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoldConfirm | 削除などの取り返しのつかない操作を、うっかり実行させないライブラリ</title>
+<meta name="description" content="「本当に削除しますか？」は、慣れると読まずに押してしまいます。HoldConfirm は、長押し・名前の入力・数秒の取り消し時間・確認画面から、操作の重さに合った確かめ方を選べる JavaScript ライブラリです。ボタンに属性を付けるだけで使えます。">
+<link rel="canonical" href="https://monou-jp.github.io/holdconfirm/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HoldConfirm | 削除などの取り返しのつかない操作を、うっかり実行させないライブラリ">
+<meta property="og:description" content="長押し・名前の入力・取り消し時間・確認画面。操作の重さに合った確かめ方を、ボタンに属性を付けるだけで。">
+<meta property="og:url" content="https://monou-jp.github.io/holdconfirm/">
+<meta property="og:image" content="https://monou-jp.github.io/holdconfirm/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5c7a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.live [data-holdconfirm]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('log').textContent=new Date().toLocaleTimeString('ja-JP')+' 「'+b.textContent.trim()+'」を実行しました'});b.addEventListener('holdconfirm:cancel',function(){document.getElementById('log').textContent='「'+b.textContent.trim()+'」をやめました'})})});</script>
-<script src="holdconfirm.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>HoldConfirm</h1><p class="t">削除などの取り返しのつかない操作を、うっかり実行させないライブラリ</p><p>「本当に削除しますか？」は、慣れると読まずに押してしまいます。長押し、名前の入力、数秒の取り消し時間から、操作の重さに合った確かめ方を選べます。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約8KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/holdconfirm">GitHub</a><a href="holdconfirm.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>確認画面を読まずに「OK」を押してしまう</li><li>スマホで、隣の削除ボタンに触れてしまった</li><li>一斉送信の直後に、間違いに気づくことがある</li><li>利用者を丸ごと消す操作だけは、慎重にさせたい</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（holdconfirm.js を置き、script を1行足す） → 方法を選ぶ（ボタンに data-holdconfirm を書く） → そのまま動く（確かめたあとの処理は今までどおり）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>4つの確かめ方</h3><p>どのボタンも、実際には何も消しません。</p></div><div class="live"><button type="button" data-holdconfirm="hold">削除（長押し）</button>
-<button type="button" data-holdconfirm="undo">お知らせを一斉送信</button>
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a;--key2:#0e7499;--warn:#b3261e;--ok:#1f7a4d}
+*{box-sizing:border-box}html{scroll-padding-top:1rem;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--key)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+
+/* 見出し */
+.top{background:var(--key);color:#fff;overflow:hidden}
+.top .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center;padding-top:3rem;padding-bottom:3rem}
+.top h1{margin:0;font:700 2.75rem/1.15 inherit;letter-spacing:.01em}
+.top .t{font-size:1.35rem;font-weight:700;line-height:1.5;margin:.8rem 0 0}
+.top p{margin:.8rem 0 0;max-width:40em}
+.top .meta{font-size:.92rem;opacity:.9}
+.top .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.top .cta a{display:inline-block;padding:.55rem 1.2rem;border-radius:.4rem;text-decoration:none;font-weight:700;border:2px solid #fff;color:#fff}
+.top .cta a.main{background:#fff;color:var(--key)}
+.photo{margin:0;position:relative}
+.photo img{display:block;width:100%;height:auto;border-radius:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.photo figcaption{font-size:.75rem;opacity:.85;margin-top:.4rem;text-align:right}.photo figcaption a{color:#fff}
+
+/* 本文 */
+.lay{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.3rem;font-size:.93rem;max-height:calc(100vh - 2rem);overflow:auto}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}.toc b{margin-top:.6rem;font-size:.8rem;color:var(--sub)}
+h2{font-size:1.55rem;line-height:1.4;margin:3.5rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--line)}
+h3{font-size:1.15rem;margin:1.8rem 0 .5rem}
+li{margin:.3rem 0}
+pre{margin:0 0 1rem;padding:.9rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}th{background:var(--soft);white-space:nowrap}
+.lead{font-size:1.08rem}
+
+/* カード */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.2rem;background:#fff}
+.card h3{margin:0 0 .4rem;font-size:1.08rem;display:flex;gap:.5rem;align-items:center}
+.card p{margin:0}
+.card .tag{display:inline-block;font:700 .78rem/1 Consolas,Menlo,monospace;background:var(--key);color:#fff;padding:.3rem .45rem;border-radius:.3rem}
+.card .use{margin-top:.6rem;font-size:.9rem;color:var(--sub)}
+.prob{background:var(--soft);border:0}
+.prob h3::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--warn)}
+.sol{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.sol::before{content:"→ ";color:var(--ok);font-weight:700}
+
+/* 試す */
+.demo{border:1px solid var(--line);border-radius:.6rem;margin:0 0 1.5rem;overflow:hidden}
+.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
+.demo h3{margin:0 0 .3rem}.demo p{margin:.2rem 0 .8rem}.demo pre{border-radius:0;margin:0}
+.live button,.live input[type=submit]{font:inherit;padding:.45rem 1.05rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .35rem .5rem 0}
+.live button.sub{background:#fff;color:var(--key)}
+.live input[type=text]{font:inherit;padding:.4rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;width:min(100%,18rem)}
+.live label{display:block;margin:0 0 .6rem;font-weight:700}
+.log{margin:.4rem 0 0;padding:.5rem .8rem;background:var(--soft);border-radius:.35rem;font-size:.93rem;min-height:2.6em}
+.rows{list-style:none;padding:0;margin:0 0 .5rem}.rows li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem .2rem;border-bottom:1px solid var(--line)}.rows li button{margin:0;padding:.2rem .8rem;font-size:.9rem}
+
+/* 画面の例 */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.2rem}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:.4rem}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
+.flow{width:100%;height:auto;display:block}
+
+/* 手順 */
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin:1.2rem 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--key);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps pre{margin-top:.5rem}
+.note{border-left:4px solid var(--key);background:var(--soft);padding:.7rem 1rem;margin:1rem 0;border-radius:0 .35rem .35rem 0}
+.note.warn{border-color:var(--warn)}
+details{border:1px solid var(--line);border-radius:.45rem;padding:.6rem 1rem;margin:.6rem 0}summary{cursor:pointer;font-weight:700}details p{margin:.5rem 0 .2rem}
+
+footer{margin-top:4rem;padding-top:1.5rem;padding-bottom:2.5rem;border-top:1px solid var(--line);color:var(--sub);font-size:.92rem}footer p{margin:.2rem 0}
+
+@media(max-width:56rem){
+  .top .w{grid-template-columns:1fr;gap:1.8rem;padding-top:2.2rem;padding-bottom:2.2rem}
+  .top h1{font-size:2.2rem}.top .t{font-size:1.08rem}
+  .lay{display:block}
+  .toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem;max-height:none}.toc b{display:none}
+  .shots{grid-template-columns:1fr}
+}
+</style>
+<script src="holdconfirm.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <div>
+      <h1>HoldConfirm</h1>
+      <p class="t">削除などの取り返しのつかない操作を、<br>うっかり実行させないライブラリ</p>
+      <p>「本当に削除しますか？」は、慣れると読まずに押してしまいます。HoldConfirm は、<strong>長押し・名前の入力・数秒の取り消し時間・確認画面</strong>から、操作の重さに合った確かめ方を選べる JavaScript ライブラリです。ボタンに属性を1つ付けるだけで動きます。</p>
+      <p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約12KB・gzip 約5KB） / BSD 3-Clause / 日本語・英語</p>
+      <div class="cta">
+        <a class="main" href="#demo">この場で試す</a>
+        <a href="#start">導入のしかた</a>
+        <a href="https://github.com/monou-jp/holdconfirm">GitHub</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="img/photo-checklist.jpg" width="1200" height="700" alt="ノートのチェックリストに、ペンで書き込んでいる手">
+      <figcaption>Photo: <a href="https://unsplash.com/photos/RLw-UC03Gwc">Glenn Carstens-Peters</a> / Unsplash</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="w lay">
+<nav class="toc" aria-label="目次">
+  <b>知る</b>
+  <a href="#problem">解決できること</a>
+  <a href="#modes">4つの確かめ方</a>
+  <a href="#cases">用途</a>
+  <a href="#demo">試す</a>
+  <a href="#screen">画面の例</a>
+  <b>使う</b>
+  <a href="#start">導入のしかた</a>
+  <a href="#options">指定できる項目</a>
+  <a href="#config">既定値を変える</a>
+  <a href="#api">JavaScript から使う</a>
+  <a href="#events">イベント</a>
+  <a href="#style">見た目を変える</a>
+  <a href="#security">セキュリティ・CSP</a>
+  <a href="#a11y">アクセシビリティ</a>
+  <a href="#faq">よくある質問</a>
+  <a href="#notes">注意点・動作環境</a>
+</nav>
+<main>
+
+<h2 id="problem">解決できること</h2>
+<p class="lead">確認画面は、毎日使ううちに「読まずに押すもの」になります。HoldConfirm は、確認の<strong>手間を増やす</strong>のではなく、操作の<strong>重さに合わせて確かめ方を変える</strong>ことで、うっかりを減らします。</p>
+<div class="cards">
+  <div class="card prob"><h3>確認画面を読まずに「OK」を押す</h3><p>毎回同じ画面が出ると、目が慣れて素通りします。</p><p class="sol">開いたときは「やめる」が選ばれている。Enter の連打では実行されない</p></div>
+  <div class="card prob"><h3>スマホで、隣のボタンに触れてしまう</h3><p>指が少し触れただけで、削除が始まってしまう。</p><p class="sol">押し続けないと実行されない「長押し」。離せばやめられる</p></div>
+  <div class="card prob"><h3>送った直後に、間違いに気づく</h3><p>一斉送信や公開は、押した瞬間に誤りに気づくことが多い。</p><p class="sol">数秒待ってから実行。その間は「取り消す」で止められる</p></div>
+  <div class="card prob"><h3>重大な操作だけは、慎重にさせたい</h3><p>利用者や顧客を丸ごと消す操作を、ほかと同じ確認で済ませたくない。</p><p class="sol">消す相手の名前を入力するまで、実行ボタンが押せない</p></div>
+</div>
+
+<h2 id="modes">4つの確かめ方</h2>
+<p>ボタンの <code>data-holdconfirm</code> に、次のどれかを書きます。</p>
+<div class="cards">
+  <div class="card"><h3><span class="tag">hold</span>長押し</h3><p>押し続けている間だけ帯が伸び、満ちたら実行します。途中で離せばやめられます。</p><p class="use">向いている操作: 1件の削除など、よく使うもの</p></div>
+  <div class="card"><h3><span class="tag">undo</span>取り消し時間</h3><p>押すとすぐには実行せず、数秒の間「取り消す」を出します。何もしなければ実行します。</p><p class="use">向いている操作: 一斉送信・公開など、直後に誤りに気づくもの</p></div>
+  <div class="card"><h3><span class="tag">type</span>言葉の入力</h3><p>消す相手の名前などを入力するまで、実行ボタンが押せません。全角・半角の違いは許します。</p><p class="use">向いている操作: 利用者・顧客・プロジェクトを丸ごと消すもの</p></div>
+  <div class="card"><h3><span class="tag">ask</span>確認画面</h3><p>何が起きるかを示す確認画面を出します。「やめる」が選ばれた状態で開きます。</p><p class="use">向いている操作: たまにしか使わないもの</p></div>
+</div>
+<div class="scroll"><img class="flow" src="img/flow.svg" width="960" height="170" alt="使い方の流れ: 1 読み込む（script を1行足す） → 2 方法を選ぶ（ボタンに data-holdconfirm を書く） → 3 そのまま動く（確かめたあとの処理は今までどおり）"></div>
+
+<h2 id="cases">用途</h2>
+<div class="cards">
+  <div class="card"><h3>業務システム・管理画面</h3><p>顧客や伝票の削除、締め処理、権限の変更など、戻せない操作の前に。</p></div>
+  <div class="card"><h3>CMS・ブログ・EC</h3><p>記事の公開、商品の一括削除、メールマガジンの配信に、取り消し時間を。</p></div>
+  <div class="card"><h3>SaaS の設定画面</h3><p>ワークスペースやリポジトリの削除に、名前の入力を。</p></div>
+  <div class="card"><h3>スマホ・タブレット向けの画面</h3><p>指が触れやすいボタンの並びに、長押しを。</p></div>
+</div>
+<p>既存の画面に後から足せるのが特長です。ボタンの <code>onclick</code>、フォームの送信、リンクの移動、React や Vue などのイベント処理は書き換えず、<strong>確かめた後に、もとの click をそのまま起こします</strong>。</p>
+
+<h2 id="demo">試す</h2>
+<p>どのボタンも、実際には何も消したり送ったりしません。</p>
+
+<section class="demo" aria-labelledby="d1">
+  <div><h3 id="d1">4つの確かめ方</h3><p>マウス・タッチ・キーボード（Space / Enter の長押し）で試せます。</p></div>
+  <div class="live">
+<button type="button" data-holdconfirm="hold">削除（長押し）</button>
+<button type="button" data-holdconfirm="undo" data-holdconfirm-message="お知らせを 1,204 人に送ります。">お知らせを一斉送信</button>
 <button type="button" data-holdconfirm="type" data-holdconfirm-word="見本 太郎"
-        data-holdconfirm-message="見本 太郎さんの記録 128件を、すべて消します。">利用者を消す</button>
+        data-holdconfirm-message="見本 太郎さんの記録 128件を、すべて消します。&#10;この操作は取り消せません。" data-holdconfirm-ok="すべて消す">利用者を消す</button>
 <button type="button" data-holdconfirm="ask" data-holdconfirm-ok="初期化する"
         data-holdconfirm-message="設定を最初の状態に戻します。">設定の初期化</button>
-<p id="log" aria-live="polite">まだ何も実行していません。</p></div><pre><code>&lt;button type=&quot;button&quot; data-holdconfirm=&quot;hold&quot;&gt;削除（長押し）&lt;/button&gt;
-&lt;button type=&quot;button&quot; data-holdconfirm=&quot;undo&quot;&gt;お知らせを一斉送信&lt;/button&gt;
-&lt;button type=&quot;button&quot; data-holdconfirm=&quot;type&quot; data-holdconfirm-word=&quot;見本 太郎&quot;
-        data-holdconfirm-message=&quot;見本 太郎さんの記録 128件を、すべて消します。&quot;&gt;利用者を消す&lt;/button&gt;
-&lt;button type=&quot;button&quot; data-holdconfirm=&quot;ask&quot; data-holdconfirm-ok=&quot;初期化する&quot;
-        data-holdconfirm-message=&quot;設定を最初の状態に戻します。&quot;&gt;設定の初期化&lt;/button&gt;</code></pre></section>
+    <p class="log" aria-live="polite">まだ何も実行していません。</p>
+  </div>
+  <pre><code>&lt;button type="button" data-holdconfirm="hold"&gt;削除（長押し）&lt;/button&gt;
 
-<h2 id="screen">画面の例</h2><figure><figcaption>長押ししているところ</figcaption><div class="shot js"><img src="img/hold.png" alt="長押ししているところ" loading="lazy"></div></figure><figure><figcaption>名前を入力させる確認</figcaption><div class="shot js"><img src="img/type.png" alt="名前を入力させる確認" loading="lazy"></div></figure><figure><figcaption>取り消せる時間</figcaption><div class="shot js"><img src="img/undo.png" alt="取り消せる時間" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>ボタンに属性を付けるだけ。送信やリンク、ほかのスクリプトの動きは変わらない</li><li>長押し: 押し続けている間だけ進み、離すとやめられる</li><li>言葉の入力: 消す相手の名前を入力させる</li><li>取り消し時間: 数秒待ってから実行し、その間は取り消せる</li><li>確認画面: 「やめる」が選ばれた状態で開くので、Enterの連打で実行されない</li><li>キーボードでも長押しでき、読み上げソフトでは確認画面に切り替わる</li><li>スクリプトからも <code>await HoldConfirm.ask()</code> で使える</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="holdconfirm.min.js" download>holdconfirm.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;button data-holdconfirm=&quot;hold&quot;&gt;削除（長押し）&lt;/button&gt;
+&lt;button type="button" data-holdconfirm="undo"
+        data-holdconfirm-message="お知らせを 1,204 人に送ります。"&gt;お知らせを一斉送信&lt;/button&gt;
 
-&lt;button data-holdconfirm=&quot;type&quot; data-holdconfirm-word=&quot;山田 太郎&quot;
-        data-holdconfirm-message=&quot;山田 太郎さんの記録をすべて消します。&quot;&gt;記録を消す&lt;/button&gt;
+&lt;button type="button" data-holdconfirm="type" data-holdconfirm-word="見本 太郎"
+        data-holdconfirm-message="見本 太郎さんの記録 128件を、すべて消します。&amp;#10;この操作は取り消せません。"
+        data-holdconfirm-ok="すべて消す"&gt;利用者を消す&lt;/button&gt;
 
-&lt;button data-holdconfirm=&quot;undo&quot;&gt;一斉送信&lt;/button&gt;
+&lt;button type="button" data-holdconfirm="ask" data-holdconfirm-ok="初期化する"
+        data-holdconfirm-message="設定を最初の状態に戻します。"&gt;設定の初期化&lt;/button&gt;</code></pre>
+</section>
 
-&lt;script src=&quot;holdconfirm.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/holdconfirm@1.0.0/holdconfirm.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-holdconfirm</code></td><td><code>ask</code></td><td><code>hold</code>: 長押し / <code>type</code>: 言葉の入力 / <code>undo</code>: 待ってから実行 / <code>ask</code>: 確認画面</td></tr><tr><td><code>data-holdconfirm-message</code></td><td><code>実行してよいですか？</code></td><td>確認の文。何が起きるかを具体的に書く</td></tr><tr><td><code>data-holdconfirm-word</code></td><td>なし</td><td><code>type</code> で入力させる言葉</td></tr><tr><td><code>data-holdconfirm-ok</code></td><td><code>実行する</code></td><td>実行ボタンの文字</td></tr><tr><td><code>data-holdconfirm-seconds</code></td><td><code>1.5</code></td><td>長押しの秒数</td></tr><tr><td><code>data-holdconfirm-undo</code></td><td><code>5</code></td><td>取り消せる秒数</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>if (await HoldConfirm.ask({ message: &#x27;3件を削除します。&#x27;, ok: &#x27;削除する&#x27; })) remove();
-if (await HoldConfirm.ask({ message: &#x27;すべて消えます。&#x27;, word: &#x27;削除&#x27; })) removeAll();
+<section class="demo" aria-labelledby="d2">
+  <div><h3 id="d2">一覧の行ごとの削除</h3><p>よくある一覧画面です。長押しで消え、取り消し時間つきの「すべて消す」もあります。もとの処理は普通の <code>click</code> で書かれています。</p></div>
+  <div class="live">
+    <ul class="rows" id="rows"></ul>
+    <button type="button" class="sub" id="reset">一覧を戻す</button>
+    <button type="button" id="clear" data-holdconfirm="undo" data-holdconfirm-undo="4" data-holdconfirm-message="一覧の項目をすべて消します。">すべて消す</button>
+  </div>
+  <pre><code>&lt;li&gt;見積書 No.1024 &lt;button data-holdconfirm="hold" data-holdconfirm-seconds="1"&gt;削除&lt;/button&gt;&lt;/li&gt;
 
-button.addEventListener(&#x27;holdconfirm:cancel&#x27;, () =&gt; {});    // やめたとき</code></pre><p><strong>選び方の目安</strong></p>
-<div class="scroll"><table><thead><tr><th>操作</th><th>確かめ方</th></tr></thead><tbody><tr><td>1件の削除など、よく使うもの</td><td><code>hold</code></td></tr><tr><td>一斉送信など、間違いに直後に気づくもの</td><td><code>undo</code></td></tr><tr><td>利用者や顧客を丸ごと消すもの</td><td><code>type</code></td></tr><tr><td>たまにしか使わないもの</td><td><code>ask</code></td></tr></tbody></table></div>
-<h2 id="notes">注意点</h2><ul><li>うっかりを減らすための道具です。権限の確認や、消した後に戻せる仕組み（ゴミ箱、バックアップ）の代わりにはなりません。</li><li>何にでも付けると、かえって読まれなくなります。取り返しのつかない操作だけに付けてください。</li><li><code>undo</code> で待っている間にページを離れると、実行されません。</li><li><code>button</code>・<code>a</code>・<code>input</code> に付けてください。リンクでの削除は、そもそも POST のフォームにすることをおすすめします。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+// もとの処理は、そのまま click で書く
+list.addEventListener('click', (e) =&gt; {
+  if (e.target.matches('button')) e.target.closest('li').remove();
+});</code></pre>
+</section>
+
+<section class="demo" aria-labelledby="d3">
+  <div><h3 id="d3">フォームの送信</h3><p>送信ボタンに付けると、入力欄で Enter を押したときの送信も確かめてから送ります。</p></div>
+  <div class="live">
+    <form id="form">
+      <label for="f-name">退会する会員の ID</label>
+      <input type="text" id="f-name" name="id" value="M-20481">
+      <p><button type="submit" data-holdconfirm="type" data-holdconfirm-word="M-20481" data-holdconfirm-message="会員 M-20481 を退会させます。購入履歴も消えます。" data-holdconfirm-ok="退会させる">退会させる</button></p>
+    </form>
+  </div>
+  <pre><code>&lt;form action="/members/delete" method="post"&gt;
+  &lt;button type="submit" data-holdconfirm="type" data-holdconfirm-word="M-20481"
+          data-holdconfirm-message="会員 M-20481 を退会させます。購入履歴も消えます。"&gt;退会させる&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</section>
+
+<section class="demo" aria-labelledby="d4">
+  <div><h3 id="d4">JavaScript から使う</h3><p><code>await</code> で結果を受け取れます。</p></div>
+  <div class="live">
+    <button type="button" class="sub" id="api-ask">HoldConfirm.ask()</button>
+    <button type="button" class="sub" id="api-word">ask({ word })</button>
+    <button type="button" class="sub" id="api-undo">HoldConfirm.undo()</button>
+  </div>
+  <pre><code>if (await HoldConfirm.ask({ message: '選んだ 3 件を削除します。', ok: '削除する' })) remove();
+if (await HoldConfirm.ask({ message: 'プロジェクトを削除します。', word: 'demo-project' })) removeProject();
+if (await HoldConfirm.undo({ message: 'メールを送信します。', seconds: 5 })) send();</code></pre>
+</section>
+
+<h2 id="screen">画面の例</h2>
+<div class="shots">
+  <figure><figcaption>長押ししているところ（hold）</figcaption><div class="shot"><img src="img/hold.png" alt="削除ボタンを長押しし、帯が半分ほど伸びているところ" loading="lazy"></div></figure>
+  <figure><figcaption>取り消せる時間（undo）</figcaption><div class="shot"><img src="img/undo.png" alt="画面の下に「お知らせを送ります。5秒後に実行します」と「取り消す」ボタンが出ているところ" loading="lazy"></div></figure>
+  <figure><figcaption>名前を入力させる確認（type）</figcaption><div class="shot"><img src="img/type.png" alt="名前を入力するまで実行ボタンが押せない確認画面" loading="lazy"></div></figure>
+  <figure><figcaption>確認画面（ask）</figcaption><div class="shot"><img src="img/ask.png" alt="「やめる」が選ばれた状態で開いた確認画面" loading="lazy"></div></figure>
+</div>
+
+<h2 id="start">導入のしかた</h2>
+<p>ビルドや設定は要りません。次の3つのどれかで読み込みます。</p>
+<h3>A. ファイルを置く（おすすめ）</h3>
+<ol class="steps">
+  <li><a href="holdconfirm.min.js" download>holdconfirm.min.js</a> をダウンロードして、サイトの中に置きます（<a href="https://github.com/monou-jp/holdconfirm/releases">リリース</a>からも取得できます）。</li>
+  <li>HTML に <code>script</code> を1行足します。<code>&lt;head&gt;</code> の中でも、<code>&lt;/body&gt;</code> の直前でもかまいません。<pre><code>&lt;script src="/js/holdconfirm.min.js" defer&gt;&lt;/script&gt;</code></pre></li>
+  <li>確かめたいボタンに <code>data-holdconfirm</code> を付けます。<pre><code>&lt;button data-holdconfirm="hold"&gt;削除&lt;/button&gt;</code></pre></li>
+</ol>
+<p>業務システムや、外部に接続できない環境では、この方法を使ってください。</p>
+
+<h3>B. CDN から読み込む</h3>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/holdconfirm@v1.1.0/dist/holdconfirm.min.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>版の番号は必ず固定してください。改ざん対策として <a href="https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity">SRI</a>（<code>integrity</code> 属性）を付けることもできます。</p>
+
+<h3>C. npm（バンドラーを使う場合）</h3>
+<pre><code>npm install github:monou-jp/holdconfirm#v1.1.0</code></pre>
+<pre><code>import HoldConfirm from 'holdconfirm';   // 読み込んだ時点で、ページ全体の data-holdconfirm が有効になります
+
+if (await HoldConfirm.ask({ message: '削除します。' })) remove();</code></pre>
+<p>TypeScript の型定義（<code>holdconfirm.d.ts</code>）が付いています。</p>
+
+<h3>手元で試す</h3>
+<pre><code>git clone https://github.com/monou-jp/holdconfirm.git
+cd holdconfirm
+npm install
+npm run serve      # http://localhost:8080/ でこのページと examples/ を開けます</code></pre>
+<p>Node.js を使わない場合は、<code>docs/index.html</code> や <code>examples/</code> の HTML をブラウザで直接開いても動きます。</p>
+
+<h2 id="options">指定できる項目</h2>
+<div class="scroll"><table>
+<thead><tr><th>属性</th><th>既定値</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>data-holdconfirm</code></td><td><code>ask</code></td><td><code>hold</code>: 長押し / <code>type</code>: 言葉の入力 / <code>undo</code>: 待ってから実行 / <code>ask</code>: 確認画面</td></tr>
+<tr><td><code>data-holdconfirm-message</code></td><td><code>実行してよいですか？</code></td><td>確認の文。何が起きるかを具体的に書きます。<code>&amp;#10;</code> で改行できます。<code>undo</code> では、取り消し時間の間に表示します</td></tr>
+<tr><td><code>data-holdconfirm-word</code></td><td>なし</td><td><code>type</code> で入力させる言葉（必須）</td></tr>
+<tr><td><code>data-holdconfirm-ok</code></td><td><code>実行する</code></td><td>実行ボタンの文字</td></tr>
+<tr><td><code>data-holdconfirm-cancel</code></td><td><code>やめる</code></td><td>やめるボタンの文字</td></tr>
+<tr><td><code>data-holdconfirm-seconds</code></td><td><code>1.5</code></td><td>長押しの秒数</td></tr>
+<tr><td><code>data-holdconfirm-undo</code></td><td><code>5</code></td><td>取り消せる秒数</td></tr>
+<tr><td><code>data-holdconfirm-hint</code></td><td><code>長押しで実行</code></td><td>長押しせずに押したときの案内</td></tr>
+</tbody></table></div>
+<p>付けられるのは <code>&lt;button&gt;</code>・<code>&lt;a&gt;</code>・<code>&lt;input type="submit|button|image|reset"&gt;</code> です。<code>disabled</code> や <code>aria-disabled="true"</code> のときは何もしません。</p>
+
+<h2 id="config">既定値を変える</h2>
+<p>サイト全体の既定値は <code>HoldConfirm.config()</code> で変えられます。ボタンの属性が、いちばん優先されます。</p>
+<pre><code>HoldConfirm.config({
+  seconds: 1,              // 長押しの秒数
+  undo: 8,                 // 取り消せる秒数
+  ok: '削除する',
+  cancel: 'キャンセル',
+  hint: 'ボタンを押し続けてください',
+  typeLabel: '「{word}」と入力すると実行できます',
+  undoText: 'あと {sec} 秒で実行します',
+  undoButton: '元に戻す'
+});</code></pre>
+<p>読み込む前に決めておく場合は、<code>window.HOLDCONFIRM_CONFIG</code> に同じ形で書きます。</p>
+<pre><code>&lt;script&gt;window.HOLDCONFIRM_CONFIG = { lang: 'en', seconds: 1 };&lt;/script&gt;
+&lt;script src="holdconfirm.min.js" defer&gt;&lt;/script&gt;</code></pre>
+<h3>英語で表示する</h3>
+<p><code>&lt;html lang="en"&gt;</code> のページでは、自動で英語になります（<code>ja</code> 以外の言語は英語）。<code>lang</code> のないページは日本語です。<code>HoldConfirm.config({ lang: 'en' })</code> で決めることもできます。</p>
+
+<h2 id="api">JavaScript から使う</h2>
+<div class="scroll"><table>
+<thead><tr><th>書き方</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>await HoldConfirm.ask(options)</code></td><td>確認画面を出し、実行が選ばれたら <code>true</code>。options: <code>message</code>, <code>word</code>, <code>ok</code>, <code>cancel</code>, <code>typeLabel</code>。<code>word</code> を指定すると、言葉の入力になります</td></tr>
+<tr><td><code>await HoldConfirm.undo(options)</code></td><td>取り消し時間を出し、取り消されずに時間が過ぎたら <code>true</code>。options: <code>message</code>, <code>seconds</code>, <code>undoText</code>, <code>undoButton</code></td></tr>
+<tr><td><code>HoldConfirm.flush(run)</code></td><td>待っている取り消し時間を今すぐ終えます。<code>true</code> なら実行、それ以外は取り消し</td></tr>
+<tr><td><code>HoldConfirm.config(options)</code></td><td>既定値を変えます。変更後の設定を返します</td></tr>
+<tr><td><code>HoldConfirm.same(input, word)</code></td><td>入力が言葉と一致するか（全角・半角、空白の違いは同じとみなす。大文字・小文字は区別）</td></tr>
+<tr><td><code>HoldConfirm.version</code></td><td>版の番号</td></tr>
+</tbody></table></div>
+
+<h2 id="events">イベント</h2>
+<p>ボタンで次のイベントが起きます（どれも bubbles。<code>event.detail.mode</code> に確かめ方が入ります）。</p>
+<div class="scroll"><table>
+<thead><tr><th>イベント</th><th>起きるとき</th></tr></thead>
+<tbody>
+<tr><td><code>holdconfirm:confirm</code></td><td>確かめが済み、もとの click を起こす直前</td></tr>
+<tr><td><code>holdconfirm:cancel</code></td><td>確認画面で「やめる」・Esc を選んだとき、取り消し時間で取り消したとき</td></tr>
+<tr><td><code>holdconfirm:start</code></td><td>長押しを始めたとき</td></tr>
+<tr><td><code>holdconfirm:release</code></td><td>長押しを途中でやめたとき</td></tr>
+</tbody></table></div>
+<pre><code>button.addEventListener('holdconfirm:cancel', () =&gt; showMessage('削除をやめました'));</code></pre>
+
+<h2 id="style">見た目を変える</h2>
+<p>CSS 変数で、主な色を変えられます。</p>
+<pre><code>:root {
+  --holdconfirm-key: #b3261e;    /* 実行ボタンの色 */
+  --holdconfirm-bg: #fff;        /* 確認画面の背景 */
+  --holdconfirm-fg: #1b2a36;     /* 確認画面の文字 */
+  --holdconfirm-toast: #1d2b3a;  /* 取り消し時間・案内の背景 */
+}</code></pre>
+<p>組み込みの CSS はページの先頭に入るため、サイトの CSS で上書きできます。使っているクラスは <code>.holdconfirm</code>（確認画面）、<code>.holdconfirm-ok</code>、<code>.holdconfirm-cancel</code>、<code>.holdconfirm-row</code>、<code>.holdconfirm-undo</code>（取り消し時間）、<code>.holdconfirm-hint</code>（案内）、<code>.holdconfirm-bar</code>（長押しの帯）です。すべて自分で書く場合は <code>HOLDCONFIRM_CONFIG = { css: false }</code> にします。</p>
+
+<h2 id="security">セキュリティ・CSP</h2>
+<ul>
+  <li>確認の文や言葉は、すべて文字として表示します（<code>textContent</code>）。HTML として解釈されないため、利用者が入力した名前をそのまま <code>data-holdconfirm-word</code> に入れても、スクリプトが動くことはありません（属性に入れるときのエスケープは、通常どおりサーバー側で行ってください）。</li>
+  <li><code>eval</code> や <code>innerHTML</code> は使っていません。外部への通信もしません。</li>
+  <li>Content-Security-Policy で <code>style-src</code> を nonce で制限している場合は、<code>&lt;script nonce="..."&gt;</code> で読み込むと、同じ nonce を組み込みの CSS に付けます。<code>HoldConfirm.config</code> ではなく <code>HOLDCONFIRM_CONFIG = { nonce: '...' }</code> で指定することもできます。</li>
+</ul>
+<div class="note warn"><strong>大事なこと:</strong> HoldConfirm は、画面上の「うっかり」を減らす道具です。権限の確認やサーバー側での検証の代わりにはなりません。ブラウザの開発ツールなどを使えば、確かめを飛ばして送信できます。消してよい人か、本当に消してよいかは、必ずサーバー側で確かめてください。</div>
+
+<h2 id="a11y">アクセシビリティ</h2>
+<ul>
+  <li>長押しは、キーボードの Space / Enter を押し続けても行えます。</li>
+  <li>読み上げソフトや音声操作など、押し続けることができない操作では、自動で確認画面に切り替わります。</li>
+  <li>確認画面は <code>&lt;dialog&gt;</code>（<code>role="alertdialog"</code>）で開き、フォーカスを閉じ込め、閉じたら押したボタンにフォーカスを戻します。Esc でやめられます。</li>
+  <li>取り消し時間は <code>role="status"</code> で知らせ、Esc でも取り消せます。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>React・Vue などでも使えますか？</summary><p>使えます。HoldConfirm はページ全体のクリックを見ているので、後から作られたボタンにも効きます。確かめた後に、もとの click をそのまま起こすため、<code>onClick</code> などはそのまま動きます。</p></details>
+<details><summary>ボタンが確認画面の dialog の中にあっても使えますか？</summary><p>使えます。モーダルの <code>&lt;dialog&gt;</code> の中のボタンでは、確認画面や取り消し時間をその dialog の中に出すため、操作できます。</p></details>
+<details><summary>取り消し時間の間にページを閉じたらどうなりますか？</summary><p>実行されません。閉じようとしたときには、ブラウザの「このサイトを離れますか？」で知らせます。待っている間にほかの <code>undo</code> ボタンを押すと、待っていたものは先に実行します。</p></details>
+<details><summary>新しいタブで開くリンクに付けられますか？</summary><p><code>hold</code> と <code>ask</code> では問題ありません。<code>undo</code> は数秒後に開くため、ブラウザのポップアップブロックに止められることがあります。</p></details>
+<details><summary>サーバーサイドだけの画面（JavaScript を切っている人）ではどうなりますか？</summary><p>JavaScript が動かない環境では、ボタンは確かめなしで動きます。サーバー側でも確認の手順を用意するか、重要な操作には権限の確認を組み合わせてください。</p></details>
+
+<h2 id="notes">注意点・動作環境</h2>
+<ul>
+  <li>何にでも付けると、かえって読まれなくなります。取り返しのつかない操作だけに付けてください。</li>
+  <li>消した後に戻せる仕組み（ゴミ箱、バックアップ）があれば、そちらのほうが確実です。</li>
+  <li>リンクで削除している場合は、そもそも POST のフォームにすることをおすすめします。</li>
+  <li>Chrome・Edge・Firefox・Safari の最近の版（<code>&lt;dialog&gt;</code> に対応しているもの）で動きます。Internet Explorer では動きません。自動テストは Chromium で行っています。</li>
+</ul>
+
+</main>
+</div>
+
+<footer class="w">
+  <p><a href="https://github.com/monou-jp/holdconfirm">GitHub</a> ・ <a href="https://github.com/monou-jp/holdconfirm/blob/main/CHANGELOG.md">変更履歴</a> ・ <a href="https://github.com/monou-jp/holdconfirm/issues">不具合の報告・要望</a></p>
+  <p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p>
+  <p>写真: <a href="https://unsplash.com/@glenncarstenspeters">Glenn Carstens-Peters</a>（<a href="https://unsplash.com/license">Unsplash License</a>）</p>
+</footer>
+
+<script src="demo.js" defer></script>
+</body>
+</html>

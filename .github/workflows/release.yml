@@ -1,0 +1,33 @@
+name: Release
+
+# v1.2.3 の形のタグを push すると、配布用のファイルを付けたリリースを作る
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npm test
+      - name: タグと package.json の版がそろっているか
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: リリースを作る
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/holdconfirm.js dist/holdconfirm.min.js dist/holdconfirm.d.ts \
+            --title "$GITHUB_REF_NAME" \
+            --notes "変更点は [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) を見てください。"

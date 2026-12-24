@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif"><title>使い方の流れ: 読み込む → 方法を選ぶ → そのまま動く</title><rect width="960" height="170" fill="#fff"/><rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">読み込む</text><text x="28" y="92" font-size="16" fill="#1b2a36">holdconfirm.js を置き、script</text><text x="28" y="118" font-size="16" fill="#1b2a36">を1行足す</text><path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">方法を選ぶ</text><text x="348" y="92" font-size="16" fill="#1b2a36">ボタンに data-holdconfirm を書</text><text x="348" y="118" font-size="16" fill="#1b2a36">く</text><path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">そのまま動く</text><text x="668" y="92" font-size="16" fill="#1b2a36">確かめたあとの処理は今までどお</text><text x="668" y="118" font-size="16" fill="#1b2a36">り</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" width="960" height="170" role="img" aria-labelledby="t" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title id="t">使い方の流れ: 1 読み込む → 2 方法を選ぶ → 3 そのまま動く</title>
+  <rect width="960" height="170" fill="#fff"/>
+  <g>
+    <rect x="10" y="10" width="280" height="150" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="44" cy="46" r="17" fill="#0b5c7a"/><text x="44" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+    <text x="72" y="53" font-size="21" font-weight="700" fill="#1b2a36">読み込む</text>
+    <text x="30" y="96" font-size="16" fill="#1b2a36">script を1行足す</text>
+    <text x="30" y="126" font-size="14" fill="#526371" font-family="Consolas,Menlo,monospace">&lt;script src="holdconfirm.js"&gt;</text>
+  </g>
+  <path d="M298 85h22m-8 -8l8 8l-8 8" fill="none" stroke="#0b5c7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="330" y="10" width="280" height="150" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="364" cy="46" r="17" fill="#0b5c7a"/><text x="364" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
+    <text x="392" y="53" font-size="21" font-weight="700" fill="#1b2a36">方法を選ぶ</text>
+    <text x="350" y="96" font-size="16" fill="#1b2a36">ボタンに属性を書く</text>
+    <text x="350" y="126" font-size="14" fill="#526371" font-family="Consolas,Menlo,monospace">data-holdconfirm="hold"</text>
+  </g>
+  <path d="M618 85h22m-8 -8l8 8l-8 8" fill="none" stroke="#0b5c7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="650" y="10" width="300" height="150" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="684" cy="46" r="17" fill="#0b5c7a"/><text x="684" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
+    <text x="712" y="53" font-size="21" font-weight="700" fill="#1b2a36">そのまま動く</text>
+    <text x="670" y="96" font-size="16" fill="#1b2a36">確かめた後は、今までの</text>
+    <text x="670" y="122" font-size="16" fill="#1b2a36">処理がそのまま動く</text>
+  </g>
+</svg>

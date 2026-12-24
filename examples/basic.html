@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4つの確かめ方 | HoldConfirm</title><link rel="stylesheet" href="style.css">
+<script src="../dist/holdconfirm.js" defer></script>
+</head>
+<body>
+<h1>4つの確かめ方</h1>
+
+<!-- 長押し: 押し続けると実行。途中で離すとやめる -->
+<button type="button" data-holdconfirm="hold">削除（長押し）</button>
+
+<!-- 取り消し時間: 5秒後に実行。その間は取り消せる -->
+<button type="button" data-holdconfirm="undo" data-holdconfirm-message="お知らせを全員に送ります。">一斉送信</button>
+
+<!-- 言葉の入力: 名前を入力するまで実行できない -->
+<button type="button" data-holdconfirm="type" data-holdconfirm-word="山田 太郎"
+        data-holdconfirm-message="山田 太郎さんの記録をすべて消します。">記録を消す</button>
+
+<!-- 確認画面: 「やめる」が選ばれた状態で開く -->
+<button type="button" data-holdconfirm="ask" data-holdconfirm-ok="初期化する"
+        data-holdconfirm-message="設定を最初の状態に戻します。">設定の初期化</button>
+
+<p id="log">ボタンを押してください。</p>
+
+<script>
+  // もとの処理は、普通の click で書く。HoldConfirm は確かめた後に click を起こす
+  document.querySelectorAll('[data-holdconfirm]').forEach(function (b) {
+    b.addEventListener('click', function () { document.getElementById('log').textContent = '「' + b.textContent.trim() + '」を実行しました'; });
+    b.addEventListener('holdconfirm:cancel', function () { document.getElementById('log').textContent = '「' + b.textContent.trim() + '」をやめました'; });
+  });
+</script>
+<p><a href="index.html">例の一覧へ</a></p>
+</body></html>

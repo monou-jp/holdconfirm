@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フォームの送信 | HoldConfirm</title><link rel="stylesheet" href="style.css">
+<script src="../dist/holdconfirm.js" defer></script>
+</head>
+<body>
+<h1>フォームの送信</h1>
+<p>送信ボタンに付けると、入力欄で Enter を押したときの送信も、確かめてから送ります。</p>
+
+<form id="form" action="#" method="post">
+  <p><label>件名 <input type="text" name="subject" value="年末年始の営業について"></label></p>
+  <p>
+    <button type="submit" data-holdconfirm="undo" data-holdconfirm-undo="8"
+            data-holdconfirm-message="会員 1,204 人にメールを送ります。">配信する</button>
+    <input type="submit" value="下書きを削除" formaction="#delete" data-holdconfirm="hold">
+  </p>
+</form>
+<p id="log"></p>
+
+<script>
+  // この例では実際には送信しない
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('log').textContent = '送信しました: ' + (e.submitter ? (e.submitter.value || e.submitter.textContent) : '');
+  });
+</script>
+<p><a href="index.html">例の一覧へ</a></p>
+</body></html>

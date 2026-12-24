@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English and custom defaults | HoldConfirm</title><link rel="stylesheet" href="style.css">
+<style>
+  /* Change the colors with CSS variables */
+  :root { --holdconfirm-key: #6b3fa0; --holdconfirm-toast: #2d1b45; }
+</style>
+<!-- Set defaults before the library loads (optional) -->
+<script>window.HOLDCONFIRM_CONFIG = { seconds: 1, undo: 4 };</script>
+<script src="../dist/holdconfirm.js" defer></script>
+</head>
+<body>
+<h1>English and custom defaults</h1>
+<p>Pages with <code>&lt;html lang="en"&gt;</code> show English text automatically.</p>
+
+<button type="button" data-holdconfirm="hold">Delete (press and hold)</button>
+<button type="button" data-holdconfirm="undo" data-holdconfirm-message="Sending the newsletter to 1,204 people.">Send newsletter</button>
+<button type="button" data-holdconfirm="type" data-holdconfirm-word="acme-production"
+        data-holdconfirm-message="This permanently deletes the workspace acme-production." data-holdconfirm-ok="Delete workspace">Delete workspace</button>
+<button type="button" data-holdconfirm data-holdconfirm-message="Reset all settings?" data-holdconfirm-ok="Reset">Reset settings</button>
+<p id="log"></p>
+
+<script>
+  document.querySelectorAll('[data-holdconfirm]').forEach(function (b) {
+    b.addEventListener('click', function () { document.getElementById('log').textContent = 'Ran: ' + b.textContent.trim(); });
+    b.addEventListener('holdconfirm:cancel', function () { document.getElementById('log').textContent = 'Cancelled: ' + b.textContent.trim(); });
+  });
+</script>
+<p><a href="index.html">Back to examples</a></p>
+</body></html>
